@@ -1,0 +1,48 @@
+{
+  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.5.1/asset.schema.json",
+  "schema": 1,
+  "name": "eyelash",
+  "title": "Eyelash",
+  "description": "Adjustable human eyelashes for Blender, made of real hairs that move with the lids.",
+  "version": "1.0.0",
+  "type": "model",
+  "license": "CC0-1.0",
+  "repository": "https://github.com/StoryUniverseStudio/eyelash",
+  "tags": ["character", "eye", "eyelash", "face", "hair", "human"],
+  "thumbnail": "images/thumbnail.jpg",
+  "blender": {"tested": "5.3"},
+  "interface": {
+    "offers": [
+      {
+        "name": "Eyelash",
+        "kind": "node_group",
+        "file": "Eyelash.blend",
+        "settings": [
+          {"name": "Body", "type": "object", "description": "The Human body to sit on"},
+          {
+            "name": "Detail",
+            "type": "choice",
+            "default": "Hero",
+            "choices": ["Hero", "Standard", "Background"],
+            "description": "Hero for close-ups, Standard for a few metres away, Background for filling a scene"
+          },
+          {"name": "Upper lashes", "type": "integer", "default": 150, "min": 0, "max": 300, "description": "For each eye"},
+          {"name": "Lower lashes", "type": "integer", "default": 80, "min": 0, "max": 300},
+          {
+            "name": "Length",
+            "type": "number",
+            "unit": "m",
+            "default": 0.0088,
+            "min": 0.002,
+            "max": 0.016,
+            "description": "Of the longest upper lash"
+          },
+          {"name": "Curl", "type": "number", "unit": "factor", "default": 1.0, "min": 0.0, "max": 2.0},
+          {"name": "Hair width", "type": "number", "unit": "m", "default": 0.0001, "min": 2e-05, "max": 0.0003},
+          {"name": "Seed", "type": "integer", "default": 1, "min": 0, "max": 1000}
+        ],
+        "slots": ["Hair"]
+      }
+    ]
+  }
+}
